@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PU Connect - Student Affairs</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <!-- Custom styles for LIGHT mode -->
+  <link rel="stylesheet" href="style-light.css" />
+</head>
+
+<body class="antialiased flex flex-col min-h-screen">
+
+  <!-- Splash Screen -->
+  <div
+    id="splash"
+    class="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950"
+  >
+    <div class="text-center animate-fade-up">
+      <div
+        class="inline-flex items-center justify-center rounded-3xl bg-slate-900 border border-sky-500/40 shadow-2xl p-5 mb-4"
+      >
+        <img
+          src="dsa.jpg"
+          alt="DSA Logo"
+          class="w-24 h-24 rounded-2xl object-cover animate-logo-pop"
+        />
+      </div>
+      <p class="text-slate-200 text-sm md:text-base tracking-wide">
+        Welcome to
+      </p>
+      <p class="text-sky-300 text-lg md:text-2xl font-semibold mt-1">
+        Department of Student Affairs
+      </p>
+    </div>
+  </div>
+
+  <!-- Top nav -->
+  <header
+    class="sticky top-0 z-40 border-b border-slate-200 bg-white/80 backdrop-blur"
+  >
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+      <!-- Brand block -->
+      <div class="flex items-center gap-3">
+        <div
+          class="h-10 w-10 rounded-2xl bg-slate-900 flex items-center justify-center shadow-lg shadow-sky-700/40 overflow-hidden border border-sky-400/60"
+        >
+          <img src="dsa.jpg" alt="DSA Logo" class="w-full h-full object-cover" />
+        </div>
+
+        <div class="leading-tight">
+          <div class="flex items-center gap-2">
+            <h1
+              class="text-lg md:text-xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-sky-600 via-indigo-600 to-emerald-600"
+            >
+              PU Connect
+            </h1>
+            <span
+              class="hidden sm:inline-flex items-center gap-1 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-2.5 py-0.5 text-[10px] font-medium text-emerald-700"
+            >
+              <i class="fa-solid fa-sparkles text-[9px]"></i>
+              Student Portal
+            </span>
+          </div>
+          <p class="text-[10px] md:text-[11px] text-slate-500">
+            Department of Student Affairs · Presidency University
+          </p>
+        </div>
+      </div>
+
+      <!-- Right controls -->
+      <div class="flex items-center gap-3">
+        <!-- Link to dark version -->
+        <a
+          href="darkmode.html"
+          class="inline-flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-full border border-slate-300 bg-slate-100 text-slate-700 hover:bg-slate-200 transition"
+        >
+          <i class="fa-solid fa-moon text-slate-700 text-sm"></i>
+          Dark mode
+        </a>
+
+        <!-- Mobile menu toggle -->
+        <button id="menu-toggle" class="md:hidden text-xl text-slate-700">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+
+      <!-- Nav links -->
+      <nav
+        id="nav-menu"
+        class="hidden md:flex items-center gap-6 text-xs md:text-sm font-medium text-slate-500"
+      >
+        <a
+          href="#events"
+          class="hover:text-sky-600 flex items-center gap-1 transition"
+        >
+          <i class="fas fa-calendar-days text-[11px]"></i>
+          <span>Events</span>
+        </a>
+        <span class="hidden lg:inline-flex items-center gap-1 text-[11px] text-slate-400">
+          <i class="fa-solid fa-circle text-[6px] text-emerald-500"></i>
+          Live registrations
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero section -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-100 via-white to-slate-100"></div>
+    <div class="pointer-events-none absolute -top-32 -right-24 h-72 w-72 rounded-full bg-sky-400/25 blur-3xl animate-blob"></div>
+    <div class="pointer-events-none absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-emerald-400/25 blur-3xl animate-blob"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-10 md:py-14">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <!-- Left hero text -->
+        <div class="space-y-4 animate-fade-up">
+          <p class="inline-flex items-center gap-2 text-[11px] font-medium bg-white/80 rounded-full px-3 py-1 border border-slate-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            Campus events dashboard · Live
+          </p>
+          <h2 class="text-3xl md:text-4xl font-semibold leading-tight text-slate-900">
+            One place for every
+            <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-600 via-indigo-600 to-emerald-600">
+              club, fest & workshop
+            </span>
+          </h2>
+          <p class="text-sm md:text-base text-slate-600 max-w-xl">
+            Explore upcoming events, check details, and reserve your seat instantly.
+            Designed for students of Presidency University to stay effortlessly engaged with campus life.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1.5">
+            <a
+              href="#events"
+              class="inline-flex items-center gap-2 rounded-full bg-sky-500/90 hover:bg-sky-400 text-slate-950 px-4 py-2 text-xs md:text-sm font-semibold shadow-lg shadow-sky-500/40 transition"
+            >
+              <i class="fas fa-bolt text-[11px]"></i>
+              View upcoming events
+            </a>
+            <span class="text-[11px] text-slate-500 flex items-center gap-2">
+              <i class="fas fa-circle-info text-[10px] text-sky-500"></i>
+              Limited seats · Auto-closed when full
+            </span>
+          </div>
+        </div>
+
+        <!-- Right hero preview -->
+        <div class="hidden md:flex justify-end animate-fade-up">
+          <div
+            id="hero-preview"
+            class="rounded-3xl border border-slate-200 bg-white/90 shadow-2xl p-5 w-full max-w-sm text-sm text-slate-800"
+          >
+            <p class="text-xs text-slate-500">Loading today's highlights...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events area -->
+  <main id="events" class="flex-grow bg-slate-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+        <div>
+          <h3 class="text-2xl font-semibold text-slate-900 flex items-center gap-2">
+            <span class="inline-flex h-7 w-7 items-center justify-center rounded-xl bg-sky-500/10 border border-sky-400/40 text-sky-600">
+              <i class="fas fa-calendar-week text-xs"></i>
+            </span>
+            Upcoming Events
+          </h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Browse and register — once an event reaches its capacity, registrations are closed automatically.
+          </p>
+        </div>
+
+        <!-- Search/filter -->
+        <div class="w-full md:w-72">
+          <div class="relative">
+            <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 text-sm">
+              <i class="fas fa-magnifying-glass"></i>
+            </span>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Search by title or club..."
+              class="w-full pl-9 pr-3 py-2 text-sm rounded-full border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/70"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats row -->
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-8 text-xs md:text-sm">
+        <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3 flex items-center justify-between">
+          <div>
+            <p class="text-slate-500">Total events</p>
+            <p id="stat-events" class="text-lg font-semibold text-slate-900">0</p>
+          </div>
+          <i class="fa-solid fa-calendar-check text-sky-500 text-lg"></i>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white px-4 py-3 flex items-center justify-between">
+          <div>
+            <p class="text-slate-500">Active clubs</p>
+            <p id="stat-clubs" class="text-lg font-semibold text-slate-900">0</p>
+          </div>
+          <i class="fa-solid fa-users-line text-emerald-500 text-lg"></i>
+        </div>
+        <div class="hidden md:flex rounded-2xl border border-slate-200 bg-white px-4 py-3 items-center justify-between">
+          <div>
+            <p class="text-slate-500">Showing</p>
+            <p id="stat-showing" class="text-lg font-semibold text-slate-900">0</p>
+          </div>
+          <i class="fa-solid fa-eye text-indigo-500 text-lg"></i>
+        </div>
+      </div>
+
+      <!-- Events grid -->
+      <div
+        id="events-grid"
+        class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+      ></div>
+
+      <p id="loading-text" class="text-sm text-slate-500 mt-4">
+        Loading events from the database...
+      </p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-slate-200 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 text-xs sm:text-sm text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <p>&copy; LISCENCE  SAGNIK RC · PU Connect</p>
+      <p class="flex items-center gap-1">
+        <i class="fas fa-shield-heart text-[10px] text-emerald-500"></i>
+        Secure student engagement platform
+      </p>
+    </div>
+  </footer>
+
+  <!-- Registration Modal -->
+  <div
+    id="registration-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 px-4"
+  >
+    <div
+      class="w-full max-w-md rounded-2xl bg-white border border-slate-200 shadow-2xl p-6 sm:p-7"
+    >
+      <div class="flex items-start justify-between mb-4">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wide text-sky-600">
+            Event Registration
+          </p>
+          <h4 id="modal-event-title" class="text-lg font-semibold text-slate-900 mt-1"></h4>
+        </div>
+        <button
+          onclick="closeModal()"
+          class="text-slate-400 hover:text-red-400 transition"
+        >
+          <i class="fas fa-times text-lg"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-600 mb-4">
+        Fill in your details to confirm your seat. A confirmation mail will be sent to your registered email ID.
+      </p>
+
+      <form id="registration-form" class="space-y-3">
+        <div>
+          <label class="text-xs font-medium text-slate-700 block mb-1">Full Name</label>
+          <input
+            type="text"
+            name="fullName"
+            required
+            class="w-full rounded-lg border border-slate-300 bg-white text-slate-900 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/70"
+          />
+        </div>
+
+        <div>
+          <label class="text-xs font-medium text-slate-700 block mb-1">Student ID</label>
+          <input
+            type="text"
+            name="studentId"
+            required
+            class="w-full rounded-lg border border-slate-300 bg-white text-slate-900 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/70"
+          />
+        </div>
+
+        <div>
+          <label class="text-xs font-medium text-slate-700 block mb-1">Email</label>
+          <input
+            type="email"
+            name="email"
+            required
+            class="w-full rounded-lg border border-slate-300 bg-white text-slate-900 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/70"
+          />
+        </div>
+
+        <input type="hidden" id="event-title-hidden" name="eventTitle" />
+
+        <button
+          type="submit"
+          class="w-full mt-2 inline-flex justify-center items-center gap-2 rounded-lg bg-sky-500 text-slate-950 text-sm font-semibold py-2.5 hover:bg-sky-400 transition shadow-lg shadow-sky-500/40"
+        >
+          <i class="fas fa-paper-plane text-xs"></i>
+          Register now
+        </button>
+      </form>
+
+      <div id="registration-message" class="mt-3 text-center text-sm hidden"></div>
+    </div>
+  </div>
+
+  <script>
+    // Splash
+    window.addEventListener("load", () => {
+      const splash = document.getElementById("splash");
+      setTimeout(() => splash.classList.add("splash-hidden"), 2200);
+    });
+
+    // Mobile nav toggle
+    document.getElementById("menu-toggle").addEventListener("click", () => {
+      document.getElementById("nav-menu").classList.toggle("hidden");
+    });
+
+    const eventsGrid = document.getElementById("events-grid");
+    const loadingText = document.getElementById("loading-text");
+    const searchInput = document.getElementById("search-input");
+    const statEvents = document.getElementById("stat-events");
+    const statClubs = document.getElementById("stat-clubs");
+    const statShowing = document.getElementById("stat-showing");
+    let allEvents = [];
+
+    document.addEventListener("DOMContentLoaded", fetchEvents);
+
+    async function fetchEvents() {
+      try {
+        const res = await fetch("get_events.php");
+        if (!res.ok) throw new Error("Failed to fetch");
+        const data = await res.json();
+        allEvents = Array.isArray(data) ? data : [];
+        loadingText.classList.add("hidden");
+        renderEvents(allEvents);
+        renderHeroPreview(allEvents);
+        updateStats(allEvents, allEvents.length);
+      } catch (err) {
+        loadingText.textContent =
+          "⚠️ Could not load events. Please check your server or database connection.";
+        loadingText.classList.remove("hidden");
+      }
+    }
+
+    function updateStats(events, showingCount) {
+      const total = events.length;
+      const clubSet = new Set(events.map((e) => e.organizingClub));
+      const clubs = clubSet.size;
+      statEvents.textContent = total;
+      statClubs.textContent = clubs;
+      if (statShowing) statShowing.textContent = showingCount;
+    }
+
+    function renderHeroPreview(events) {
+      const box = document.getElementById("hero-preview");
+      if (!box) return;
+
+      if (!events || events.length === 0) {
+        box.innerHTML = `
+          <p class="text-xs text-slate-500">
+            No live events right now. New events will appear here once added.
+          </p>`;
+        return;
+      }
+
+      const top = events.slice(0, 2);
+      box.innerHTML = `
+        <p class="text-[11px] font-semibold text-sky-600 mb-2">Coming up next</p>
+        <div class="space-y-3">
+          ${top.map(e => `
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="font-medium text-slate-900 text-sm line-clamp-1">${e.title}</p>
+              <p class="text-slate-500 text-xs">${e.location} • ${e.time}</p>
+            </div>
+            <span class="text-[11px] px-2 py-1 rounded-full bg-emerald-500/90 text-slate-950">
+              Open
+            </span>
+          </div>`).join("")}
+        </div>
+        <div class="border-t border-slate-200 pt-3 mt-3 text-[11px] text-slate-500">
+          Data live from the events database. Click "View upcoming events" to see more.
+        </div>`;
+    }
+
+    function renderEvents(events) {
+      eventsGrid.innerHTML = "";
+
+      if (!events || events.length === 0) {
+        eventsGrid.innerHTML =
+          '<p class="col-span-full text-sm text-slate-500 text-center py-8">No events available right now. Check back soon!</p>';
+        updateStats(allEvents, 0);
+        return;
+      }
+
+      events.forEach(e => {
+        const card = document.createElement("article");
+        card.className =
+          "card-hover rounded-2xl bg-white border border-slate-200 overflow-hidden flex flex-col animate-fade-up";
+
+        card.innerHTML = `
+          <div class="h-40 bg-slate-100 overflow-hidden">
+            <img src="${e.image}" alt="${e.title}" class="w-full h-full object-cover">
+          </div>
+          <div class="flex-1 flex flex-col p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-sky-500/10 text-sky-700 text-[11px] font-semibold border border-sky-500/40">
+                <i class="fas fa-users-rectangle mr-1"></i>${e.organizingClub}
+              </span>
+            </div>
+            <div>
+              <h4 class="text-sm font-semibold text-slate-900 line-clamp-2">${e.title}</h4>
+            </div>
+            <div class="space-y-1 text-[11px] text-slate-600">
+              <p class="flex items-center gap-1">
+                <i class="fas fa-calendar-day w-4 text-sky-500"></i>
+                <span>${e.date} • ${e.time}</span>
+              </p>
+              <p class="flex items-center gap-1">
+                <i class="fas fa-location-dot w-4 text-emerald-500"></i>
+                <span>${e.location}</span>
+              </p>
+            </div>
+            <div class="pt-1 mt-auto flex items-center justify-between gap-2">
+              <button
+                class="register-btn flex-1 inline-flex justify-center items-center gap-2 rounded-lg bg-sky-500 text-slate-950 text-xs font-semibold py-2 hover:bg-sky-400 transition shadow-md shadow-sky-500/30"
+              >
+                <i class="fas fa-ticket"></i>
+                <span>Register</span>
+              </button>
+            </div>
+          </div>`;
+
+        card.querySelector(".register-btn")
+          .addEventListener("click", () => openModal(e.title));
+
+        eventsGrid.appendChild(card);
+      });
+
+      updateStats(allEvents, events.length);
+    }
+
+    // Search
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      if (!q) {
+        renderEvents(allEvents);
+        renderHeroPreview(allEvents);
+        return;
+      }
+      const filtered = allEvents.filter(e => {
+        const t = (e.title || "").toLowerCase();
+        const c = (e.organizingClub || "").toLowerCase();
+        return t.includes(q) || c.includes(q);
+      });
+      renderEvents(filtered);
+      renderHeroPreview(filtered.length ? filtered : allEvents);
+    });
+
+    // Modal
+    const modal = document.getElementById("registration-modal");
+    const modalTitle = document.getElementById("modal-event-title");
+    const hiddenInput = document.getElementById("event-title-hidden");
+    const regMsg = document.getElementById("registration-message");
+
+    function openModal(title) {
+      modalTitle.textContent = title;
+      hiddenInput.value = title;
+      regMsg.classList.add("hidden");
+      regMsg.textContent = "";
+      document.getElementById("registration-form").reset();
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    modal.addEventListener("click", e => {
+      if (e.target === modal) closeModal();
+    });
+
+    document
+      .getElementById("registration-form")
+      .addEventListener("submit", async e => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(e.target).entries());
+
+        try {
+          const res = await fetch("register.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          });
+
+          const result = await res.json();
+          let text =
+            result.message ||
+            (result.success
+              ? "✅ Registration successful!"
+              : "❌ Registration failed.");
+
+          if (result.success && typeof result.remaining !== "undefined") {
+            text += ` (Seats left: ${result.remaining})`;
+          }
+
+          regMsg.textContent = text;
+          regMsg.className =
+            "mt-3 text-sm font-semibold " +
+            (result.success ? "text-emerald-600" : "text-red-500");
+          regMsg.classList.remove("hidden");
+
+          if (result.success) setTimeout(closeModal, 1800);
+        } catch {
+          regMsg.textContent = "⚠️ Error. Try again later.";
+          regMsg.className = "mt-3 text-sm font-semibold text-red-500";
+          regMsg.classList.remove("hidden");
+        }
+      });
+  </script>
+</body>
+</html>
